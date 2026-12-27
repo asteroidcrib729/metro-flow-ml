@@ -19,7 +19,15 @@ NOTEBOOK_PATH = ROOT / "metro-flow-ml.ipynb"
 RAW_DATASET_PATH = ROOT / "dataset" / "Metro_Interstate_Traffic_Volume.csv"
 CLEANED_DATASET_PATH = ROOT / "dataset" / "traffic_data_cleaned.csv"
 MODEL_PATH = ROOT / "model" / "traffic_xgboost_model.pkl"
-MAP_HTML_PATH = ROOT / "visualizations" / "traffic_map_view.html"
+VIZ_DIR = ROOT / "visualizations"
+MAP_HTML_PATH = VIZ_DIR / "traffic_map_view.html"
+
+EXPECTED_STATIC_PREVIEWS = (
+    "traffic_volume_distribution.png",
+    "hourly_traffic_pattern.png",
+    "model_evaluation.png",
+    "traffic_map_preview.png",
+)
 
 EXPECTED_CLEAN_COLUMNS = [
     "temp",
@@ -38,7 +46,7 @@ EXPECTED_CLEAN_COLUMNS = [
 
 
 class ProjectConfigTests(unittest.TestCase):
-    """Validate project, IDE, and Pyrefly configuration files."""
+    """Validate project, IDE, security, and Pyrefly configuration files."""
 
     def test_python_version_file(self) -> None:
         version_text = (ROOT / ".python-version").read_text(encoding="utf-8").strip()
@@ -56,6 +64,23 @@ class ProjectConfigTests(unittest.TestCase):
         for rel in (".vscode/settings.json", ".vscode/extensions.json"):
             data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
             self.assertIsInstance(data, dict)
+
+    def test_repo_governance_and_security_files_exist(self) -> None:
+        for rel in (
+            ".editorconfig",
+            "SECURITY.md",
+            "CONTRIBUTING.md",
+            "CODE_OF_CONDUCT.md",
+            "LICENSE",
+            ".github/dependabot.yml",
+            ".github/CODEOWNERS",
+        ):
+            path = ROOT / rel
+            self.assertTrue(path.is_file(), f"Missing repository file: {rel}")
+            self.assertGreater(path.stat().st_size, 0, f"Empty file: {rel}")
+
+        gitattributes = (ROOT / ".gitattributes").read_text(encoding="utf-8")
+        self.assertIn("visualizations/*.html linguist-generated=true", gitattributes)
 
     def test_notebook_cells_compile_and_have_no_errors(self) -> None:
         nb: dict[str, Any] = json.loads(NOTEBOOK_PATH.read_text(encoding="utf-8"))
@@ -86,7 +111,7 @@ class ProjectConfigTests(unittest.TestCase):
 
 
 class DeliverableTests(unittest.TestCase):
-    """Validate datasets, serialized XGBoost model, and Folium map artifact."""
+    """Validate datasets, serialized XGBoost model, and visualization outputs."""
 
     def test_raw_and_cleaned_dataset_invariants(self) -> None:
         self.assertTrue(RAW_DATASET_PATH.is_file())
@@ -127,6 +152,15 @@ class DeliverableTests(unittest.TestCase):
         self.assertGreater(float(r2_score(y_test, preds)), 0.96)
 
     def test_visualizations_exist_and_use_esri_tiles(self) -> None:
+        for name in EXPECTED_STATIC_PREVIEWS:
+            img_path = VIZ_DIR / name
+            self.assertTrue(img_path.is_file(), f"Missing static preview: {name}")
+            self.assertGreater(
+                img_path.stat().st_size,
+                1024,
+                f"Static preview too small: {name}",
+            )
+
         self.assertTrue(MAP_HTML_PATH.is_file(), "Missing traffic_map_view.html")
         self.assertGreater(MAP_HTML_PATH.stat().st_size, 1024)
         html = MAP_HTML_PATH.read_text(encoding="utf-8")
