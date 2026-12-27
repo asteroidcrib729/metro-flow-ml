@@ -1,0 +1,24 @@
+name: Bug Report
+description: Report a defect in the notebook, model inference, map output, or CI checks.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear summary of what went wrong and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Commands, notebook cell, or FastAPI payload that triggers the issue.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python & OS Environment
+      placeholder: "Python 3.14.7, Windows 11 / Ubuntu 24.04"

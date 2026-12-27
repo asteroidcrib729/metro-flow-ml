@@ -1,0 +1,67 @@
+name: Security Review
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security-review:
+    name: Automated Security Review
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Install security review tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install bandit ruff zizmor
+
+      - name: Audit GitHub Actions workflows with zizmor
+        run: zizmor .github/workflows
+
+      - name: Audit Python and notebook code with Ruff security rules & Bandit
+        run: |
+          ruff check --select S .
+          python -c "
+          import json
+          from pathlib import Path
+          nb = json.loads(Path('metro-flow-ml.ipynb').read_text(encoding='utf-8'))
+          cells = [''.join(c['source']) for c in nb['cells'] if c['cell_type'] == 'code']
+          Path('/tmp/metro_flow_ml_cells.py').write_text('\n\n'.join(cells) + '\n', encoding='utf-8')
+          "
+          bandit -r tests /tmp/metro_flow_ml_cells.py --severity-level medium
+
+      - name: Verify security governance and repository hygiene files
+        run: |
+          python -c "
+          from pathlib import Path
+          required = [
+              'SECURITY.md',
+              'CONTRIBUTING.md',
+              'CODE_OF_CONDUCT.md',
+              'LICENSE',
+              '.editorconfig',
+              '.github/CODEOWNERS',
+              '.github/dependabot.yml',
+          ]
+          missing = [p for p in required if not Path(p).is_file()]
+          assert not missing, f'Missing governance files: {missing}'
+          print('All security governance files present:', len(required))
+          "

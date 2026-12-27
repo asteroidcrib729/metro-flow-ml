@@ -1,0 +1,17 @@
+name: Feature Request
+description: Propose an improvement to modeling, visualizations, API, or tests.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Enhancement
+      description: Describe the feature and how it improves Metro-Flow-ML.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification Plan
+      description: How should the change be tested or validated?
