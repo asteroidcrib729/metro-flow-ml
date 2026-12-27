@@ -15,13 +15,13 @@ visualization, and FastAPI REST inference for **I-94 Westbound
 
 ## Model Benchmarks & Visual Previews
 
-| Metric / Artifact | Verified Result | Details |
+| Metric / Artifact | Result | Details |
 | :--- | :--- | :--- |
-| **Test $R^2$ Score** | **`96.54%`** (`0.9654`) | `80/20` holdout split (`38,549` train / `9,638` test) |
-| **Test RMSE** | **`372` vehicles/hr** | Target range `0 - 7,280` vehicles/hr |
-| **Test MAE** | **`218` vehicles/hr** | Deterministic `XGBRegressor` (`n_estimators=1000`, `lr=0.05`) |
-| **Cleaned Records** | **`48,187` rows x `12` cols** | `17` exact duplicates removed; `61` holiday / `13,700` weekend rows |
-| **Automated Tests** | **`7/7` passing (`unittest`)** | Schema invariants, model R² check, PNG/HTML deliverables, configs |
+| **$R^2$** | **`96.54%`** (`0.9654`) | `80/20` split (`38,549` / `9,638`) |
+| **Test RMSE** | **`372` vehicles/hr** | Target range `0 - 7,280` |
+| **Test MAE** | **`218` vehicles/hr** | `XGBRegressor` (`1000`, `lr=0.05`) |
+| **Cleaned Data** | **`48,187 x 12`** | `17` dups removed; `61` holidays |
+| **Unit Tests** | **`7/7` passing** | Schema, R², PNG/HTML, configs |
 
 ### Model Evaluation & Feature Importances
 
@@ -87,27 +87,18 @@ visualization, and FastAPI REST inference for **I-94 Westbound
      `RUN_API_SERVER = True` in the final cell (binds to `127.0.0.1:8000` with
      Pydantic v2 validation).
 
-<details>
-<summary>IDE, Python 3.14.7, Pyrefly &amp; Ruff Configuration Details</summary>
+### IDE, Python 3.14.7, Pyrefly & Ruff Configuration
 
-- **`.python-version` & `pyproject.toml`:** Pins Python `3.14.7`
-  (`requires-python = ">=3.14.7,<3.15"`), core runtime packages, typing stubs
-  (`pandas-stubs`, `types-requests`, `types-seaborn`), and `[tool.ruff]` rules.
-- **`requirements.txt`:** Uses flexible lower/upper SemVer and CalVer bounds
-  frozen from global Python `3.14.7`.
-- **`pyrefly.toml`:** Configures `project-includes = ["**/*.py*", "**/*.ipynb"]`
-  against the global Python `3.14.7` interpreter and site-packages. Update
-  `python-interpreter-path` and `site-package-path` if running on another host,
-  or inspect with `pyrefly dump-config`.
-- **`.vscode/settings.json` & `.vscode/extensions.json`:** Connects VS Code /
-  Antigravity to the system Python `3.14.7` interpreter (`ms-python.python:system`),
-  disables Pylance in favor of bundled Pyrefly with notebook sync, configures
-  Ruff, and filters unrelated local Jupyter kernels.
+- **Python & Packaging (`.python-version`, `pyproject.toml`, `requirements.txt`):**
+  Pins global Python `3.14.7`, runtime dependencies, typing stubs
+  (`pandas-stubs`, `types-requests`, `types-seaborn`), and `[tool.ruff]` rules
+  using flexible SemVer/CalVer bounds.
+- **Type Checking & Linting (`pyrefly.toml`, `.vscode/settings.json`):**
+  Configures VS Code / Antigravity for system Python `3.14.7`
+  (`ms-python.python:system`), bundled Pyrefly with notebook sync
+  (`**/*.py*`, `**/*.ipynb`), Ruff, and Jupyter kernel filtering.
 - **Standalone Jupyter UI (optional):** Run `python -m pip install notebook`
-  followed by `python -m notebook metro-flow-ml.ipynb` if launching outside VS
-  Code.
-
-</details>
+  followed by `python -m notebook metro-flow-ml.ipynb`.
 
 ## Security & Repository Governance
 
