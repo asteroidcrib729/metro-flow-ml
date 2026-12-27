@@ -2,7 +2,10 @@
 
 [![CI](https://github.com/asteroidcrib729/metro-flow-ml/actions/workflows/ci.yml/badge.svg)](https://github.com/asteroidcrib729/metro-flow-ml/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/asteroidcrib729/metro-flow-ml/actions/workflows/codeql.yml/badge.svg)](https://github.com/asteroidcrib729/metro-flow-ml/actions/workflows/codeql.yml)
+[![Code Scanning](https://github.com/asteroidcrib729/metro-flow-ml/actions/workflows/code-scanning.yml/badge.svg)](https://github.com/asteroidcrib729/metro-flow-ml/actions/workflows/code-scanning.yml)
 [![Dependency Security](https://github.com/asteroidcrib729/metro-flow-ml/actions/workflows/dependency-security.yml/badge.svg)](https://github.com/asteroidcrib729/metro-flow-ml/actions/workflows/dependency-security.yml)
+[![Security Review](https://github.com/asteroidcrib729/metro-flow-ml/actions/workflows/security-review.yml/badge.svg)](https://github.com/asteroidcrib729/metro-flow-ml/actions/workflows/security-review.yml)
+[![Secret Scanning](https://github.com/asteroidcrib729/metro-flow-ml/actions/workflows/secret-scanning.yml/badge.svg)](https://github.com/asteroidcrib729/metro-flow-ml/actions/workflows/secret-scanning.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ML-based hourly traffic volume forecasting, interactive geospatial congestion
